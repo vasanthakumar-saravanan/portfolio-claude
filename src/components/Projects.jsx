@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion'
 import { ExternalLink, Github, Star } from 'lucide-react'
+import SpotlightCard from './SpotlightCard'
 
 const Projects = () => {
   const projects = [
@@ -55,73 +56,100 @@ const Projects = () => {
     },
   ]
 
+  const container = {
+    hidden: { opacity: 0 },
+    show: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.05,
+      },
+    },
+  }
+
+  const item = {
+    hidden: { opacity: 0, y: 20 },
+    show: {
+      opacity: 1,
+      y: 0,
+      transition: {
+        type: 'spring',
+        stiffness: 260,
+        damping: 24,
+      },
+    },
+  }
+
   return (
-    <section id="projects" className="py-20 px-4 bg-zinc-900/30">
+    <section id="projects" className="py-20 px-4">
       <div className="max-w-6xl mx-auto">
         <motion.div
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
+          viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.5 }}
         >
           <h2 className="text-3xl md:text-4xl font-bold mb-4 text-zinc-100">Featured Projects</h2>
-          <div className="w-20 h-1 bg-zinc-700 mb-12"></div>
+          <div className="w-20 h-1 bg-gradient-to-r from-indigo-500 via-cyan-500 to-emerald-500 mb-12 rounded-full" />
 
-          <div className="grid md:grid-cols-2 gap-6">
+          <motion.div
+            variants={container}
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true, amount: 0.2 }}
+            className="grid md:grid-cols-2 gap-6"
+          >
             {projects.map((project, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                className="bg-zinc-900 border border-zinc-800 rounded-xl p-6 hover:border-zinc-700 transition-all group"
-              >
-                <div className="flex items-start justify-between mb-4">
-                  <h3 className="text-xl font-semibold text-zinc-100 group-hover:text-white transition-colors">
-                    {project.name}
-                  </h3>
-                  <div className="flex items-center gap-1 text-zinc-500 text-sm">
-                    <Star size={16} />
-                    <span>{project.stars}</span>
+              <motion.div key={index} variants={item}>
+                <SpotlightCard className="p-6 h-full flex flex-col">
+                  <div className="flex items-start justify-between mb-4">
+                    <h3 className="text-xl font-semibold text-zinc-100 group-hover:text-white transition-colors">
+                      {project.name}
+                    </h3>
+                    <div className="flex items-center gap-1.5 text-zinc-500 text-sm bg-zinc-800/50 px-2.5 py-1 rounded-full">
+                      <Star size={14} className="fill-zinc-500" />
+                      <span>{project.stars}</span>
+                    </div>
                   </div>
-                </div>
 
-                <p className="text-zinc-400 mb-4 leading-relaxed">{project.description}</p>
+                  <p className="text-zinc-400 mb-4 leading-relaxed flex-grow">{project.description}</p>
 
-                <div className="flex flex-wrap gap-2 mb-4">
-                  {project.tech.map((tech, i) => (
-                    <span key={i} className="text-xs px-2 py-1 bg-zinc-800 text-zinc-300 rounded">
-                      {tech}
-                    </span>
-                  ))}
-                </div>
+                  <div className="flex flex-wrap gap-2 mb-4">
+                    {project.tech.map((tech, i) => (
+                      <span
+                        key={i}
+                        className="text-xs px-3 py-1.5 bg-zinc-800/50 text-zinc-300 rounded-full border border-white/5"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
 
-                <div className="flex items-center gap-3">
-                  <a
-                    href={project.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-sm text-zinc-400 hover:text-zinc-100 transition-colors inline-flex items-center gap-1"
-                  >
-                    <Github size={16} />
-                    Code
-                  </a>
-                  {project.live && (
+                  <div className="flex items-center gap-4 pt-4 border-t border-white/5">
                     <a
-                      href={project.live}
+                      href={project.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-sm text-zinc-400 hover:text-zinc-100 transition-colors inline-flex items-center gap-1"
+                      className="text-sm text-zinc-400 hover:text-zinc-100 transition-colors inline-flex items-center gap-1.5 group/link"
                     >
-                      <ExternalLink size={16} />
-                      Live
+                      <Github size={16} className="group-hover/link:scale-110 transition-transform" />
+                      Code
                     </a>
-                  )}
-                </div>
+                    {project.live && (
+                      <a
+                        href={project.live}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-sm text-zinc-400 hover:text-zinc-100 transition-colors inline-flex items-center gap-1.5 group/link"
+                      >
+                        <ExternalLink size={16} className="group-hover/link:scale-110 transition-transform" />
+                        Live
+                      </a>
+                    )}
+                  </div>
+                </SpotlightCard>
               </motion.div>
             ))}
-          </div>
+          </motion.div>
         </motion.div>
       </div>
     </section>
