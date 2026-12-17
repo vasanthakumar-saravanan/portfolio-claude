@@ -6,7 +6,7 @@ const Skills = () => {
     {
       icon: <Code className="w-6 h-6" />,
       title: 'Languages',
-      skills: ['Java', 'Python', 'JavaScript', 'TypeScript', 'C++', 'SQL'],
+      skills: ['Java', 'Python', 'JavaScript', 'TypeScript', 'C', 'SQL'],
     },
     {
       icon: <Server className="w-6 h-6" />,
